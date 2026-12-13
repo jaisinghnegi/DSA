@@ -3,6 +3,6 @@ class Solution:
         current_sum = sum(nums[:k])
         max_sum = current_sum
         for i in range(k,len(nums)):
-            current_sum += nums[i] - nums[i-k]
+            current_sum += nums[i]-nums[i-k]
             max_sum = max(max_sum,current_sum)
-        return (float(max_sum)/k)
+        return float(max_sum)/k
