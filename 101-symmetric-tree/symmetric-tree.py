@@ -6,8 +6,6 @@
 #         self.right = right
 class Solution:
     def isSymmetric(self, root: TreeNode | None) -> bool:
-        if not root:
-            return True
         def mirror(p,q):
             if not p and not q:
                 return True
