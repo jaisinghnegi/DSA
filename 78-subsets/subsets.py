@@ -1,6 +1,13 @@
 class Solution:
     def subsets(self, nums: list[int]) -> list[list[int]]:
-        result = [[]]
-        for i in nums:
-            result += [j+[i] for j in result]
+        result = []
+        path = []
+        def backtrack(i):
+            if i == len(nums):
+                return result.append(path[:])
+            path.append(nums[i])
+            backtrack(i+1)
+            path.pop()
+            backtrack(i+1)
+        backtrack(0)
         return result
