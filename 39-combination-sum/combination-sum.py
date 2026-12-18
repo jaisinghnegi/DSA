@@ -1,18 +1,16 @@
 class Solution:
-    def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:
-        def dfs(i: int, s: int):
-            if s == 0:
-                ans.append(t[:])
+    def combinationSum(self, candidates: list[int], target: int) -> list[list[int]]:
+        result = []
+        path = []
+        def backtrack(start,remain,path):
+            if remain == 0:
+                result.append(path[:])
                 return
-            if s < candidates[i]:
+            if remain<0:
                 return
-            for j in range(i, len(candidates)):
-                t.append(candidates[j])
-                dfs(j, s - candidates[j])
-                t.pop()
-
-        candidates.sort()
-        t = []
-        ans = []
-        dfs(0, target)
-        return ans
+            for i in range(start,len(candidates)):
+                path.append(candidates[i])
+                backtrack(i,remain - candidates[i],path)
+                path.pop()
+        backtrack(0,target,path)
+        return result
