@@ -3,4 +3,4 @@ class Solution:
         """
         Do not return anything, modify nums in-place instead.
         """
-        nums.sort(key = lambda n:n==0)
+        nums.sort(key=lambda x: x==0)
