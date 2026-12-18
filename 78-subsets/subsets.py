@@ -5,6 +5,7 @@ class Solution:
         def backtrack(i):
             if i == len(nums):
                 return result.append(path[:])
+                return
             path.append(nums[i])
             backtrack(i+1)
             path.pop()
